@@ -1,0 +1,1 @@
+Follow-along repo done with https://solana.com/docs/programs/rust/program-structure
