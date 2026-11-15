@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+borsh = "1.8.1"
 solana-program = "2.2.0"
 
 [lib]
@@ -19,3 +20,9 @@ tokio = "1.50.0"
 [[example]]
 name = "client"
 path = "examples/client.rs"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = [
+    'cfg(target_os, values("solana"))',
+    'cfg(feature, values("custom-heap", "custom-panic"))',
+] }
