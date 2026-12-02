@@ -1,3 +1,4 @@
+use borsh::{BorshDeserialize, BorshSerialize};
 use solana_program::{
     account_info::AccountInfo, entrypoint::entrypoint, entrypoint::ProgramResult, pubkey::Pubkey,
 };
@@ -11,4 +12,10 @@ pub fn process_instruction(
     instruction_data: &[u8],
 ) -> ProgramResult {
     Ok(())
+}
+
+#[derive(BorshSerialize, BorshDeserialize, Debug)]
+pub struct CounterAcount {
+    // Store the counter value
+    pub count: u64,
 }
