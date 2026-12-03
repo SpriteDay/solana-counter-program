@@ -15,6 +15,12 @@ pub fn process_instruction(
 }
 
 #[derive(BorshSerialize, BorshDeserialize, Debug)]
+pub enum CounterInstruction {
+    InitializeCounter { initial_value: u64 },
+    IncrementCounter,
+}
+
+#[derive(BorshSerialize, BorshDeserialize, Debug)]
 pub struct CounterAcount {
     // Store the counter value
     pub count: u64,
